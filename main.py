@@ -86,9 +86,16 @@ class VisionAIStudio(QtWidgets.QWidget, Ui_VisionAIStudio):
         # 八个模型实例（懒加载：首次点击时再创建）
         self.models = {}
 
+        # 截图：保存最新一帧 / 冻结帧
+        self.last_frame = None
+        self.frozen_frame = None
+        self.is_frozen = False
+
         # 信号
         self.btnOpenCam.clicked.connect(self.open_camera)
         self.btnCloseCam.clicked.connect(self.close_camera)
+        self.btnCapture.clicked.connect(self.capture_frame)
+        self.btnSave.clicked.connect(self.save_frame)
         for btn_name in self.MODEL_NAMES:
             btn = getattr(self, btn_name)
             btn.clicked.connect(lambda _checked=False, name=btn_name: self.set_model(name))
@@ -101,6 +108,8 @@ class VisionAIStudio(QtWidgets.QWidget, Ui_VisionAIStudio):
         # 初始状态
         self._update_status_bar()
         self._set_btn_close_cam_disabled(True)
+        self.btnCapture.setEnabled(False)
+        self.btnSave.setEnabled(False)
 
     # ---------- 模型懒加载 ----------
 
@@ -168,6 +177,8 @@ class VisionAIStudio(QtWidgets.QWidget, Ui_VisionAIStudio):
         self.timer.start(33)  # ~30 fps
         self._set_btn_open_cam_active(True)
         self._set_btn_close_cam_disabled(False)
+        self.btnCapture.setEnabled(True)
+        self.btnSave.setEnabled(False)
         self.lblStatusDot.setText("●")
         self.lblStatusDot.setStyleSheet("color:#22c55e;font-size:20px;font-weight:700;background:transparent;")
 
@@ -180,10 +191,66 @@ class VisionAIStudio(QtWidgets.QWidget, Ui_VisionAIStudio):
         self.lblVideo.setText("摄像头未开启")
         self._set_btn_open_cam_active(False)
         self._set_btn_close_cam_disabled(True)
+        self.btnCapture.setEnabled(False)
+        self.btnSave.setEnabled(False)
+        self.last_frame = None
+        self.frozen_frame = None
+        self.is_frozen = False
         self.fps = 0.0
         self._update_status_bar()
         self.lblStatusDot.setText("○")
         self.lblStatusDot.setStyleSheet("color:#9ca3af;font-size:20px;font-weight:700;background:transparent;")
+
+    def capture_frame(self):
+        """截图/继续 切换：未冻结时冻结画面，冻结时恢复预览"""
+        if self.is_frozen:
+            self.resume_capture()
+            return
+        if self.last_frame is None:
+            QtWidgets.QMessageBox.warning(self, "截图", "请先打开摄像头并等待画面出现")
+            return
+        self.is_frozen = True
+        self.frozen_frame = self.last_frame.copy()
+        numpy_to_qpixmap(self.frozen_frame, self.lblVideo)
+        self.btnCapture.setText("继续")
+        self.btnCapture.setToolTip("取消保存并恢复摄像头预览")
+        self.btnSave.setEnabled(True)
+
+    def save_frame(self):
+        """弹出文件对话框，让用户选择位置保存当前冻结帧"""
+        if self.frozen_frame is None:
+            QtWidgets.QMessageBox.warning(self, "保存", "请先点击“截图”冻结画面")
+            return
+        snap_dir = os.path.join(HERE, "screenshots")
+        os.makedirs(snap_dir, exist_ok=True)
+        default_name = os.path.join(snap_dir, f"snapshot_{time.strftime('%Y%m%d_%H%M%S')}.png")
+        path, _ = QtWidgets.QFileDialog.getSaveFileName(
+            self,
+            "保存截图",
+            default_name,
+            "PNG 图片 (*.png);;JPEG 图片 (*.jpg *.jpeg);;所有文件 (*.*)",
+        )
+        if not path:
+            # 用户取消，不恢复，继续等待决定
+            return
+        try:
+            ok = cv2.imwrite(path, self.frozen_frame)
+        except Exception as exc:  # noqa: BLE001
+            QtWidgets.QMessageBox.warning(self, "保存失败", f"无法保存图片：\n{exc}")
+            return
+        if ok:
+            QtWidgets.QMessageBox.information(self, "保存成功", f"已保存到：\n{path}")
+            self.resume_capture()
+        else:
+            QtWidgets.QMessageBox.warning(self, "保存失败", f"无法写入文件：\n{path}")
+
+    def resume_capture(self):
+        """恢复摄像头预览"""
+        self.is_frozen = False
+        self.frozen_frame = None
+        self.btnCapture.setText("截图")
+        self.btnCapture.setToolTip("")
+        self.btnSave.setEnabled(False)
 
     def _set_btn_open_cam_active(self, active: bool):
         btn = self.btnOpenCam
@@ -243,6 +310,9 @@ class VisionAIStudio(QtWidgets.QWidget, Ui_VisionAIStudio):
     # ---------- 主循环 ----------
 
     def _on_tick(self):
+        if self.is_frozen:
+            # 冻结期间不读取新帧，保持当前画面
+            return
         if self.cap is None or not self.cap.isOpened():
             return
         ok, frame = self.cap.read()
@@ -264,6 +334,9 @@ class VisionAIStudio(QtWidgets.QWidget, Ui_VisionAIStudio):
                 frame = self._apply_model(frame, self.current_model)
             except Exception as exc:  # noqa: BLE001
                 self.model_status = f"错误：{exc}"
+
+        # 保存最新帧（供截图使用）
+        self.last_frame = frame.copy()
 
         # 显示
         numpy_to_qpixmap(frame, self.lblVideo)

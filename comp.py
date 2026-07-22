@@ -42,7 +42,14 @@ class Ui_VisionAIStudio(object):
 "QPushButton#btnOpenCam:hover{background:#059669;border-color:#059669;}\n"
 "QPushButton#btnCloseCam{background:#f3f4f6;color:#9ca3af;}\n"
 "QPushButton#btnCloseCam:hover{background:#e5e7eb;}\n"
-"QPushButton:checked{background:#e0f2fe;border:1px solid #38bdf8;color:#0369a1;font-weight:600;}\n"
+"QPushButton#btnCapture{background:#6366f1;border:1px solid #6366f1;color:#ffffff;font-weight:600;}\n"
+"QPushButton#btnCapture:hover{background:#4f46e5;border-color:#4f46e5;}\n"
+"QPushButton#btnCapture:disabled{background:#f3f4f6;color:#9ca3af;border:1px solid #e5e7eb;}\n"
+"QPushButton#btnSave{background:#10b981;border:1px solid #10b981;color:#ffffff;font-weight:600;}\n"
+"QPushButton#btnSave:hover{background:#059669;border-color:#059669;}\n"
+"QPushButton#btnSave:disabled{background:#f3f4f6;color:#9ca3af;border:1px solid #e5e7eb;}\n"
+"QPushButton:checked{background:#e0f2fe;border:1px solid #38bdf8;color:#0369a1;font-weight"
+                        ":600;}\n"
 "QPushButton:checked:hover{background:#bae6fd;}\n"
 "QLabel#modelIcon{color:#2563eb;font-size:13px;font-weight:700;background:transparent;border:1px solid #dbeafe;border-radius:4px;padding:0 4px;}\n"
 "QLabel#lblVersion{color:#6b7280;font-size:12px;background:transparent;}")
@@ -153,6 +160,28 @@ class Ui_VisionAIStudio(object):
 
 
         self.rightLayout.addWidget(self.wcBox)
+
+        self.snapBox = QWidget(self.rightPanel)
+        self.snapBox.setObjectName(u"snapBox")
+        self.snapLayout = QHBoxLayout(self.snapBox)
+        self.snapLayout.setSpacing(8)
+        self.snapLayout.setObjectName(u"snapLayout")
+        self.snapLayout.setContentsMargins(0, 0, 0, 0)
+        self.btnCapture = QPushButton(self.snapBox)
+        self.btnCapture.setObjectName(u"btnCapture")
+        self.btnCapture.setMinimumSize(QSize(0, 34))
+
+        self.snapLayout.addWidget(self.btnCapture)
+
+        self.btnSave = QPushButton(self.snapBox)
+        self.btnSave.setObjectName(u"btnSave")
+        self.btnSave.setEnabled(False)
+        self.btnSave.setMinimumSize(QSize(0, 34))
+
+        self.snapLayout.addWidget(self.btnSave)
+
+
+        self.rightLayout.addWidget(self.snapBox)
 
         self.groupTitle1 = QLabel(self.rightPanel)
         self.groupTitle1.setObjectName(u"groupTitle1")
@@ -283,6 +312,8 @@ class Ui_VisionAIStudio(object):
         self.groupTitle.setText(QCoreApplication.translate("VisionAIStudio", u"\u6444\u50cf\u5934\u63a7\u5236", None))
         self.btnOpenCam.setText(QCoreApplication.translate("VisionAIStudio", u"\u6253\u5f00\u6444\u50cf\u5934", None))
         self.btnCloseCam.setText(QCoreApplication.translate("VisionAIStudio", u"\u5173\u95ed\u6444\u50cf\u5934", None))
+        self.btnCapture.setText(QCoreApplication.translate("VisionAIStudio", u"\u622a\u56fe", None))
+        self.btnSave.setText(QCoreApplication.translate("VisionAIStudio", u"\u4fdd\u5b58", None))
         self.groupTitle1.setText(QCoreApplication.translate("VisionAIStudio", u"AI\u6a21\u578b\uff08\u4e94\u7247\u6a21\u5f0f\uff09", None))
         self.btnFaceDet.setText(QCoreApplication.translate("VisionAIStudio", u"\U0001f464  \U00004eba\U00008138\U000068c0\U00006d4b", None))
         self.btnFaceMesh.setText(QCoreApplication.translate("VisionAIStudio", u"\u25c9  \u9762\u90e8\u7f51\u7edc", None))

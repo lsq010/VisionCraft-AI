@@ -31,6 +31,12 @@ QPushButton#btnOpenCam{background:#10b981;border:1px solid #10b981;color:#ffffff
 QPushButton#btnOpenCam:hover{background:#059669;border-color:#059669;}
 QPushButton#btnCloseCam{background:#f3f4f6;color:#9ca3af;}
 QPushButton#btnCloseCam:hover{background:#e5e7eb;}
+QPushButton#btnCapture{background:#6366f1;border:1px solid #6366f1;color:#ffffff;font-weight:600;}
+QPushButton#btnCapture:hover{background:#4f46e5;border-color:#4f46e5;}
+QPushButton#btnCapture:disabled{background:#f3f4f6;color:#9ca3af;border:1px solid #e5e7eb;}
+QPushButton#btnSave{background:#10b981;border:1px solid #10b981;color:#ffffff;font-weight:600;}
+QPushButton#btnSave:hover{background:#059669;border-color:#059669;}
+QPushButton#btnSave:disabled{background:#f3f4f6;color:#9ca3af;border:1px solid #e5e7eb;}
 QPushButton:checked{background:#e0f2fe;border:1px solid #38bdf8;color:#0369a1;font-weight:600;}
 QPushButton:checked:hover{background:#bae6fd;}
 QLabel#modelIcon{color:#2563eb;font-size:13px;font-weight:700;background:transparent;border:1px solid #dbeafe;border-radius:4px;padding:0 4px;}
@@ -265,6 +271,56 @@ QLabel#lblVersion{color:#6b7280;font-size:12px;background:transparent;}</string>
           <widget class="QPushButton" name="btnCloseCam">
            <property name="text">
             <string>关闭摄像头</string>
+           </property>
+           <property name="minimumSize">
+            <size>
+             <width>0</width>
+             <height>34</height>
+            </size>
+           </property>
+          </widget>
+         </item>
+        </layout>
+       </widget>
+      </item>
+      <item>
+       <widget class="QWidget" name="snapBox" native="true">
+        <layout class="QHBoxLayout" name="snapLayout">
+         <property name="leftMargin">
+          <number>0</number>
+         </property>
+         <property name="topMargin">
+          <number>0</number>
+         </property>
+         <property name="rightMargin">
+          <number>0</number>
+         </property>
+         <property name="bottomMargin">
+          <number>0</number>
+         </property>
+         <property name="spacing">
+          <number>8</number>
+         </property>
+         <item>
+          <widget class="QPushButton" name="btnCapture">
+           <property name="text">
+            <string>截图</string>
+           </property>
+           <property name="minimumSize">
+            <size>
+             <width>0</width>
+             <height>34</height>
+            </size>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QPushButton" name="btnSave">
+           <property name="enabled">
+            <bool>false</bool>
+           </property>
+           <property name="text">
+            <string>保存</string>
            </property>
            <property name="minimumSize">
             <size>

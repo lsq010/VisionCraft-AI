@@ -4,7 +4,7 @@
 > 把多个独立的 MediaPipe 示例脚本统一集成到一个图形界面中，运行时一键切换模型、实时显示画面与检测结果。
 
 🔗 项目地址：https://github.com/lsq010/VisionCraft-AI
-
+## 📺 效果演示
 ![VisionCraft-AI 演示](docs/VisionCraft-AI.gif)
 
 ---

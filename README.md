@@ -5,6 +5,8 @@
 
 🔗 项目地址：https://github.com/lsq010/VisionCraft-AI
 
+![VisionCraft-AI 演示](docs/VisionCraft-AI.gif)
+
 ---
 
 ## 功能特性
@@ -54,6 +56,8 @@ VisionCraft-AI/
 ├── 1.py ~ 8.py      # MediaPipe 官方示例脚本（独立可运行，作为参考）
 ├── requirements.txt # Python 依赖
 ├── .gitignore
+├── docs/            # 演示资源
+│   └── VisionCraft-AI.gif  # 程序运行效果演示动图
 ├── screenshots/     # 截图默认保存目录（运行时生成，已忽略；用户保存时可改路径）
 └── README.md
 ```
